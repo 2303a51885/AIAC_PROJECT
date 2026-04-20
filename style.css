@@ -1,0 +1,9 @@
+
+body{
+    font-family: Arial;
+    background:#050b18;
+    color:white;
+    text-align:center;
+}
+a{color:#38bdf8}
+input,button{padding:10px;margin:5px}

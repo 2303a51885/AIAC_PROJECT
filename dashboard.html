@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>AI Self-Healing Cyber Defense</h1>
+
+<a href="/simulate">Simulate Attack</a> |
+<a href="/report">Generate Report</a> |
+<a href="/logout">Logout</a>
+
+<h2>Logs</h2>
+<ul>
+{% for log in logs %}
+<li>{{log.ip}} - Fail: {{log.fail}}</li>
+{% endfor %}
+</ul>
+
+<h2>AI Risk Scores</h2>
+<ul>
+{% for r in results.scores %}
+<li>{{r.ip}} | Fail: {{r.fail}} | Risk: {{r.risk}}</li>
+{% endfor %}
+</ul>
+
+<h2>Attack Visualization</h2>
+<canvas id="chart"></canvas>
+
+<script>
+let data = {{ results.scores|tojson }};
+let labels = data.map(d => d.ip);
+let values = data.map(d => d.fail);
+
+new Chart(document.getElementById("chart"), {
+    type: 'line',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Failed Attempts',
+            data: values
+        }]
+    }
+});
+</script>
+
+</body>
+</html>
